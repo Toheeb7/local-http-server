@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Local HTTP Server</title>
+</head>
+<body>
+  <h1>My Local HTTP Server</h1>
+  <button onclick="loadTasks()">Load Tasks</button>
+  <ul id="tasks"></ul>
+
+  <script>
+    function loadTasks() {
+      fetch("/api/tasks")
+        .then(res => res.json())
+        .then(data => {
+          const ul = document.getElementById("tasks");
+          ul.innerHTML = "";
+          data.forEach(task => {
+            const li = document.createElement("li");
+            li.textContent = task.title;
+            ul.appendChild(li);
+          });
+        });
+    }
+  </script>
+</body>
+</html>
